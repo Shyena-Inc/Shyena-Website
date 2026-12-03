@@ -4,7 +4,9 @@ Corporate website for Shyena Technologies Pvt. Ltd., built on the Velora UI Next
 
 ## Local setup
 
-1. Install Node.js and pnpm.
+1. Install Node.js and pnpm 11. The exact version is pinned in `package.json`
+   as `packageManager`; Cloudflare's build image follows the same pin through
+   Corepack, so local and deploy installs run the same package manager.
 2. Copy `.env.example` to `.env.local`.
 3. Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin. See the [analytics release guide](docs/website-analytics.md) to enable Google Tag Manager and GA4. Set `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_INSTAGRAM_URL`, and `NEXT_PUBLIC_GITHUB_URL` to the company profiles when ready; footer icons and search `sameAs` entries render only for URLs that are set. Add a Formspree form ID to enable contact submissions; until then, the page gives visitors the company email address.
 4. Run `pnpm install` and `pnpm dev`.

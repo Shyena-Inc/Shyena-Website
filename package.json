@@ -2,6 +2,7 @@
   "name": "shyena-web",
   "version": "0.10.0",
   "private": true,
+  "packageManager": "pnpm@11.29.0",
   "scripts": {
     "predev": "node scripts/build-docs.mjs",
     "dev": "next dev",
