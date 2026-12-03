@@ -1,5 +1,16 @@
+packages:
+  - apps/blog
+  - apps/blog-cms
+  - packages/website-analytics
+
 allowBuilds:
+  esbuild: true
+  workerd: true
   unrs-resolver: set this to true or false
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+overrides:
+  'zod@>=4.0.0 <4.6.6': 4.6.6
+  '@sonicjs-cms/core>hono': 4.13.16

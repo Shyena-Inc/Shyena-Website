@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // @phosphor-icons/react ships ESM-first with a CJS fallback whose React
   // interop breaks static prerendering; transpile it into the app bundle.
-  transpilePackages: ["@phosphor-icons/react"],
+  transpilePackages: ["@phosphor-icons/react", "@shyena/website-analytics"],
 };
 
 const withMDX = createMDX({});

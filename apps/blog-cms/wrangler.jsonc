@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shyena-blog-cms",
+  "main": "src/index.ts",
+  "build": { "command": "node scripts/build-editorial.mjs", "watch_dir": "src" },
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "ENVIRONMENT": "production" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shyena-blog",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "node_modules/@sonicjs-cms/core/migrations"
+    }
+  ]
+}

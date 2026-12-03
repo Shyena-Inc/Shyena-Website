@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority,
   }));
+  if (process.env.NEXT_PUBLIC_BLOG_WORKER_ENABLED === "true") return staticPages;
   const posts = await getJournalPosts();
   return [
     ...staticPages,
@@ -19,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteConfig.url}/blog/${post.slug}`,
       lastModified: post.date,
       changeFrequency: "yearly" as const,
-      priority: 0.5,
+      priority: 0.8,
     })),
   ];
 }

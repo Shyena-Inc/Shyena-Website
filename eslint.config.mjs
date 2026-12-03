@@ -14,8 +14,15 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local agent worktrees and Wrangler state
     ".claude/**",
-    ".wrangler/**",
+    "**/.wrangler/**",
+    "apps/blog/.next/**",
+    "apps/blog/.open-next/**",
+    "apps/blog-cms/.generated/**",
   ]),
+  {
+    files: ["apps/blog-cms/src/editorial-view.tsx"],
+    rules: { "@next/next/no-head-element": "off" },
+  },
   {
     // eslint-plugin-react auto-detects the React version via an API that
     // ESLint 10 removed (context.getFilename); stating it skips that path.

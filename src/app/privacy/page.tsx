@@ -3,9 +3,6 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { PageHeader } from "@/components/page-header";
-import { AnalyticsPreferences } from "@/components/company/website-analytics";
-import { analyticsContainerId } from "@/lib/analytics-config";
-import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -38,7 +35,9 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-foreground">Technical data, cookies, and analytics</h2>
           <p className="leading-7">The website stores your theme preference in your browser. Hosting and network providers may process technical information, such as IP addresses and request logs, to deliver and operate the site.</p>
           <p className="leading-7">If you allow analytics cookies, Google Analytics measures page visits, product link clicks, and completed inquiries. Your contact form details stay out of analytics. You can change your choice here when analytics is available.</p>
-          {analyticsContainerId && <AnalyticsPreferences origin={siteConfig.url} />}
+          <button type="button" data-analytics-preferences className="cursor-pointer text-primary underline underline-offset-4">
+            Analytics preferences
+          </button>
         </section>
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-foreground">Service providers and international transfers</h2>

@@ -13,6 +13,7 @@
     "registry:build": "node scripts/build-docs.mjs && node scripts/component-stats.mjs && node scripts/build-registry.mjs && shadcn build"
   },
   "dependencies": {
+    "@shyena/website-analytics": "workspace:*",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.3.7",

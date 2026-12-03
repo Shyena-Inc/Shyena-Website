@@ -9,7 +9,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { TextHoverEffect } from "@/components/velora/text-hover-effect";
-import { analyticsContainerId } from "@/lib/analytics-config";
 import { siteConfig } from "@/lib/site-config";
 
 const socialLinks = [
@@ -64,6 +63,8 @@ const groups = [
 
 const headingId = (title: string) =>
   `footer-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+
+const footerLinkClass = "transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 export function SiteFooter() {
   return (
@@ -135,12 +136,11 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {group.links.map((link) => (
                 <li key={link.text}>
-                  <Link
-                    href={link.href}
-                    className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                  >
-                    {link.text}
-                  </Link>
+                  {link.href === "/blog" ? (
+                    <a href={link.href} className={footerLinkClass}>{link.text}</a>
+                  ) : (
+                    <Link href={link.href} className={footerLinkClass}>{link.text}</Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -160,15 +160,13 @@ export function SiteFooter() {
             <span>
               © {new Date().getFullYear()} {siteConfig.name}
             </span>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
               <Link href="/privacy" className="hover:text-foreground">
                 Privacy
               </Link>
-              {analyticsContainerId && (
-                <Link href="/privacy#analytics" className="hover:text-foreground">
-                  Analytics preferences
-                </Link>
-              )}
+              <button type="button" data-analytics-preferences className="cursor-pointer hover:text-foreground">
+                Analytics preferences
+              </button>
               <Link href="/terms" className="hover:text-foreground">
                 Terms
               </Link>

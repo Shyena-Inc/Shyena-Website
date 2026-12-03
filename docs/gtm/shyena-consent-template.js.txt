@@ -1,0 +1,23 @@
+const copyFromDataLayer = require('copyFromDataLayer');
+const setDefaultConsentState = require('setDefaultConsentState');
+const updateConsentState = require('updateConsentState');
+
+if (data.mode === 'initialize') {
+  setDefaultConsentState({
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+} else if (data.mode === 'update') {
+  updateConsentState({
+    analytics_storage: copyFromDataLayer('shyena_analytics_consent') === 'granted'
+      ? 'granted'
+      : 'denied',
+  });
+} else {
+  data.gtmOnFailure();
+  return;
+}
+
+data.gtmOnSuccess();

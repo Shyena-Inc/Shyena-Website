@@ -262,9 +262,9 @@ export default function HomePage() {
                     <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
                   </Link>
                   {service.article && (
-                    <Link href={service.article.href} className="mb-4 inline-block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+                    <a href={service.article.href} className="mb-4 inline-block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
                       {service.article.label}
-                    </Link>
+                    </a>
                   )}
                 </div>
               ))}

@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
+import "@shyena/website-analytics/styles.css";
 
 import { getJournalPosts } from "@/app/blog/content";
 import { WebsiteAnalytics } from "@/components/company/website-analytics";
-import { analyticsContainerId } from "@/lib/analytics-config";
+import { analyticsTarget } from "@/lib/analytics-config";
 import { publicPages } from "@/lib/public-pages";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/lib/site-config";
@@ -65,7 +66,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const paths = analyticsContainerId
+  const paths = analyticsTarget
     ? [...publicPages.map(([path]) => path), ...(await getJournalPosts()).map(({ slug }) => `/blog/${slug}`)]
     : [];
 
@@ -85,8 +86,8 @@ export default async function RootLayout({
         >
           {children}
         </ThemeProvider>
-        {analyticsContainerId && (
-          <WebsiteAnalytics containerId={analyticsContainerId} origin={siteConfig.url} paths={paths} />
+        {analyticsTarget && (
+          <WebsiteAnalytics target={analyticsTarget} paths={paths} />
         )}
       </body>
     </html>

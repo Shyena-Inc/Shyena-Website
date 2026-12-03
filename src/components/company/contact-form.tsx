@@ -3,7 +3,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { SendIcon } from "lucide-react";
 
-import { trackWebsiteEvent } from "@/components/company/website-analytics";
+import { shyenaAnalytics } from "@shyena/website-analytics";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -67,7 +67,7 @@ export function ContactForm() {
         headers: { Accept: "application/json" },
       });
       if (!response.ok) throw new Error("The message could not be sent.");
-      trackWebsiteEvent("generate_lead");
+      shyenaAnalytics.confirmedContact();
       form.reset();
       setSelectedTopic("");
       setStatus({

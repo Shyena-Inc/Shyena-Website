@@ -1,0 +1,41 @@
+{
+  "name": "shyena-blog-cms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "typecheck": "tsc --noEmit",
+    "db:local": "wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file sql/editorial-constraints.sql",
+    "db:remote": "wrangler d1 migrations apply DB --remote && wrangler d1 execute DB --remote --file sql/editorial-constraints.sql",
+    "bundle:check": "wrangler deploy --dry-run --outdir .wrangler/bundle",
+    "deploy": "wrangler deploy",
+    "seed:sql": "node scripts/seed-sql.mjs",
+    "admin:local": "node scripts/create-local-admin.mjs",
+    "build:editorial": "node scripts/build-editorial.mjs",
+    "pretypecheck": "node scripts/build-editorial.mjs"
+  },
+  "dependencies": {
+    "@sonicjs-cms/core": "3.0.1",
+    "jose": "^6.0.0",
+    "marked": "^16.4.1",
+    "yaml": "^2.8.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "radix-ui": "^1.6.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.0",
+    "motion": "^13.4.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261125.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "wrangler": "4.168.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3"
+  }
+}

@@ -9,6 +9,8 @@ const BASE = siteConfig.url;
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${BASE}/sitemap.xml`,
+    sitemap: process.env.NEXT_PUBLIC_BLOG_WORKER_ENABLED === "true"
+      ? [`${BASE}/sitemap.xml`, `${BASE}/blog/sitemap.xml`]
+      : `${BASE}/sitemap.xml`,
   };
 }

@@ -94,7 +94,8 @@ export function Search() {
 
   const go = (href: string) => {
     changeOpen(false);
-    router.push(href);
+    if (href === "/blog") window.location.assign(href);
+    else router.push(href);
   };
 
   const componentItem = (c: ComponentMeta) => (

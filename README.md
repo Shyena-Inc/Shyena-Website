@@ -41,3 +41,7 @@ The privacy and terms pages are explicitly marked as review drafts. Obtain Legal
 ## License
 
 The Velora UI source remains under the MIT license in `LICENSE`. This website's Shyena-specific copy, logos, and project assets belong to their respective owners.
+
+## Blog CMS
+
+The journal and editorial CMS run on Cloudflare Workers from this workspace. See the [blog CMS guide](docs/blog-cms.md) for local development, publishing, and the one-time routing setup.
