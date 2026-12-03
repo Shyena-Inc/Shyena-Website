@@ -1,0 +1,11 @@
+{
+  // Static export deploy: `next build` with output: "export" writes out/.
+  // Workers serves that directory as static assets, with the same
+  // _redirects and _headers files the site already ships in public/.
+  "name": "shyena-website-1",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "out",
+    "not_found_handling": "404-page"
+  }
+}
