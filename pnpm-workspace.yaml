@@ -1,5 +1,15 @@
+# pnpm 9, the default package manager on the Cloudflare build image, fails
+# with "packages field missing or empty" unless this file lists at least one
+# package. Listing the repo root keeps the site a single project. Verified
+# with pnpm 9.10.0 (Cloudflare default) and pnpm 11 (local development).
+packages:
+  - .
+
+# pnpm 10 and 11 review dependency build scripts before running them
+# (strictDepBuilds). Both packages below ship prebuilt platform binaries as
+# optional dependencies (@img/sharp-* and @unrs/resolver-binding-*), so their
+# fallback build scripts are denied. pnpm 9 ignores this section and runs the
+# scripts, which short-circuit when the prebuilt binaries are present.
 allowBuilds:
-  unrs-resolver: set this to true or false
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+  sharp: false
+  unrs-resolver: false
